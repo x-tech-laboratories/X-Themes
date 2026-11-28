@@ -79,6 +79,9 @@ A `.card-grid` holds X-Libs' `CardGrid`: each `.card-grid-item` is a card the re
 resizes from its corner, with react-grid-layout's placeholder drawn as a dashed accent outline; `.is-phone` lists the
 cards in a column.
 
+X-App's `ListedField` (`web/react/suggestions`) is a `.listed-field`: its suggesting field with the values its source
+lists, or why there are none, close under it in a small muted line, and it narrows with its column rather than widening it.
+
 X-Libs' `Dashboards` puts its tabs and buttons in a `.tab-row` and each card in a `.card-grid-item` as a
 `.dashboard-card`: a `.dashboard-card-head` with its `.dashboard-card-title` and menu over a `.dashboard-card-body` that
 takes the height left. A `.chart` in that body drops its own frame and caption and scales its drawing to the card's
