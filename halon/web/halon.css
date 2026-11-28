@@ -1755,6 +1755,9 @@ button.menu-trigger { flex: none; background-color: var(--surface-default); colo
 .suggestions .menu-item[aria-selected="true"] { background-color: var(--surface-navigation-hover); color: var(--text-heading); }
 .suggestion-main, .suggestion-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* A listed field: its suggesting field, then the values its source lists, or why there are none, close under it. */
+.listed-field { display: grid; gap: var(--space-1); min-width: 0; }
+
 /* A chip field: the chips picked, then a suggesting field with its Add button beside it. */
 .chip-field { display: grid; gap: var(--space-4); min-width: 0; }
 .chip-field-add { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
