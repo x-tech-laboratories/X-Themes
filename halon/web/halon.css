@@ -330,6 +330,8 @@ input[type="checkbox"][role="switch"]:disabled { opacity: 0.5; cursor: not-allow
 .sidebar ul.tree > .tree-item + .tree-item { margin-top: var(--space-5); padding-top: var(--space-5); border-top: var(--border-width) solid var(--border-default); }
 /* Links above the sidebar's tree, such as its views, are tree rows ruled off from it; the open one is raised like a section link. */
 .sidebar-nav { display: flex; flex: none; flex-direction: column; gap: var(--space-1); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--border-default); }
+/* The pages' rows stay in place while the app's own sidebar content, such as a long tree, scrolls under them. */
+.sidebar-content > .sidebar-nav { position: sticky; top: 0; z-index: 1; background-color: var(--surface-navigation); }
 /* The sidebar's foot stays at the bottom however few or many rows sit above it, ruled off from them: the app's own rows,
    then the theme, the account and Settings, last. */
 .sidebar-foot { display: flex; flex: none; flex-direction: column; gap: var(--space-1); margin-top: auto; padding: var(--space-4) 0; border-top: var(--border-width) solid var(--border-default); }
@@ -544,6 +546,8 @@ body.contained main { --sticky-top: -28px; }
 :is(.tabs, .segmented) > :not(:first-child) { margin-left: calc(-1 * var(--border-width)); }
 :is(.tabs, .segmented) > :first-child { border-top-left-radius: var(--radius-small); border-bottom-left-radius: var(--radius-small); }
 :is(.tabs, .segmented) > :last-child { border-top-right-radius: var(--radius-small); border-bottom-right-radius: var(--radius-small); }
+/* Joined buttons are buttons, so they keep a button's face on any surface, such as the sidebar; tabs stay see-through. */
+.segmented > button, .segmented > .button { background-color: var(--surface-default); }
 /* A hovered or chosen member rises over its neighbours so its whole border shows. */
 .tab:hover, .segmented > button:hover:not(:disabled), .segmented > .button:hover { z-index: 1; border-color: var(--accent); color: var(--text-body); }
 .tab.active, .segmented > button:is([aria-pressed="true"], [aria-checked="true"]) { z-index: 1; border-color: var(--accent); background-color: var(--accent); color: var(--text-on-fill); }
@@ -825,6 +829,7 @@ ul.tree-children { margin-left: var(--space-5); padding-left: var(--space-2); bo
 .tree-item[aria-selected="true"] > .tree-row .tree-toggle { color: inherit; }
 /* A row's own buttons fit inside it, so they never make the row taller. */
 .tree-row button.icon { width: calc(var(--row-height) - var(--space-2)); height: calc(var(--row-height) - var(--space-2)); font-size: var(--icon-size-small); }
+.tree-row .segmented > button { height: calc(var(--row-height) - var(--space-2)); padding: 0 var(--space-3); font-size: var(--icon-size-small); }
 .tree-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tree-extra { display: flex; flex: none; align-items: center; gap: var(--space-2); color: var(--text-tertiary); font-size: var(--text-caption); font-variant-numeric: tabular-nums; }
 /* A heading row, such as a group over its tags, reads as a small caps label. */
