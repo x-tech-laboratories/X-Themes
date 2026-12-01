@@ -1071,6 +1071,8 @@ button.card-grid-handle {
   transition: opacity var(--duration-fast);
 }
 .card-grid-item:hover > .react-resizable-handle { opacity: 1; }
+/* A grid that cannot be arranged right now keeps its resize corner out of sight. */
+.card-grid-item.react-resizable-hide > .react-resizable-handle { display: none; }
 .card-grid-item > .react-resizable-handle::after {
   content: "";
   position: absolute;
@@ -1933,8 +1935,23 @@ body.resizing.vertical { cursor: row-resize; }
 /* X-Libs' Dashboards: a card fills its grid cell as a column, its title row over a body that takes the height left. */
 .dashboard-card { display: flex; flex-direction: column; gap: var(--space-4); height: 100%; min-height: 0; }
 .dashboard-card-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--control-height); }
-/* While the card can be moved, its title row leaves the grid's handle its corner. */
-.card-grid-item:has(> .card-grid-handle) .dashboard-card-head { padding-right: var(--space-6); }
+/* While the card can be moved, the grid's handle sits at the end of its title row, the same size and look as the card's
+   menu beside it. */
+.card-grid-item:has(.dashboard-card) > button.card-grid-handle {
+  top: calc(var(--space-5) + (var(--control-height) - var(--row-height)) / 2);
+  right: var(--space-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--row-height);
+  height: var(--row-height);
+  padding: 0;
+  border-color: var(--border-default);
+  background-color: var(--surface-default);
+  opacity: 1;
+}
+.card-grid-item:has(.dashboard-card) > button.card-grid-handle:hover { border-color: var(--accent); color: var(--text-heading); }
+.card-grid-item:has(> .card-grid-handle) .dashboard-card-head { padding-right: calc(var(--row-height) + var(--space-2)); }
 .dashboard-card-title { min-width: 0; margin: 0; overflow: hidden; color: var(--text-heading); font-size: var(--text-control); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .dashboard-card-body { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: auto; }
 /* A chart in a card scales to the card's height as well as its width, its title left to the card's own. */
