@@ -1783,6 +1783,9 @@ button.menu-trigger { flex: none; background-color: var(--surface-default); colo
 .tree-picker-list .menu-item.chosen { color: var(--accent); font-weight: 600; }
 .tree-picker-list .menu-item[aria-disabled="true"] { opacity: 1; color: var(--text-tertiary); cursor: default; }
 .tree-picker-empty { padding: var(--space-3) var(--space-4); color: var(--text-tertiary); }
+/* A searchable select's option groups head their options, and its blank choice, such as "None", reads quieter than a real one. */
+.tree-picker-heading { padding: var(--space-3) var(--space-4) var(--space-1) calc(var(--space-4) + var(--depth, 0) * var(--space-6)); overflow: hidden; color: var(--text-secondary); font-size: var(--text-caption); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.tree-picker-list .menu-item.tree-picker-blank:not(.chosen) { color: var(--text-secondary); }
 
 /* Rendered Markdown reads as prose: its own headings, lists, code, quotes and tables. */
 .markdown { font-size: var(--text-prose); line-height: var(--line-height-body); overflow-wrap: anywhere; }
